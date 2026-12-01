@@ -2,6 +2,8 @@
 
 # Arcade for Claude Code — Claude가 카드를 하나씩 처리하는 보드
 
+<a href="https://www.producthunt.com/posts/arcade-for-claude-code"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1330595&theme=light" alt="Arcade for Claude Code - Task boards Claude Code works through, card by card | Product Hunt" width="250" height="54" /></a>
+
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · **한국어**
 
 > **베타 버전.** 여기에 설명된 모든 기능이 작동하고 매일 사용되고 있습니다. 오류 신고는 언제든 환영합니다 — [피드백](#피드백)을 참고하세요.

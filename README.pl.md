@@ -2,6 +2,8 @@
 
 # Arcade for Claude Code — tablice, przez które Claude przechodzi karta po karcie
 
+<a href="https://www.producthunt.com/posts/arcade-for-claude-code"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1330595&theme=light" alt="Arcade for Claude Code - Task boards Claude Code works through, card by card | Product Hunt" width="250" height="54" /></a>
+
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · **Polski** · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
 > **Beta.** Wszystko, co tu opisano, działa i jest używane na co dzień. Zgłoszenia błędów są bardzo mile widziane — zobacz [Opinie](#opinie).
