@@ -2,6 +2,8 @@
 
 # Arcade for Claude Code — Claude 一张接一张处理卡片的看板
 
+<a href="https://www.producthunt.com/posts/arcade-for-claude-code"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1330595&theme=light" alt="Arcade for Claude Code - Task boards Claude Code works through, card by card | Product Hunt" width="250" height="54" /></a>
+
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · **中文** · [한국어](README.ko.md)
 
 > **Beta 版。** 这里介绍的一切都能正常使用，每天都有人在用。非常欢迎报告错误 — 见[反馈](#反馈)。

@@ -2,6 +2,8 @@
 
 # Arcade for Claude Code — boards Claude works through, card by card
 
+<a href="https://www.producthunt.com/posts/arcade-for-claude-code"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1330595&theme=light" alt="Arcade for Claude Code - Task boards Claude Code works through, card by card | Product Hunt" width="250" height="54" /></a>
+
 **English** · [Русский](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.ru.md) · [Українська](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.uk.md) · [Español](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.es.md) · [Français](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.fr.md) · [Deutsch](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.de.md) · [Português](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.pt.md) · [Italiano](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.it.md) · [Polski](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.pl.md) · [Türkçe](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.tr.md) · [日本語](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.ja.md) · [中文](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.zh.md) · [한국어](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.ko.md)
 
 > **Beta.** Everything described here works and is used every day. Bug reports are very welcome — see [Feedback](#feedback).
