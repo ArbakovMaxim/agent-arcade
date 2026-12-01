@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — quadros que o Claude resolve cartão por cartão
 
-<a href="https://www.producthunt.com/posts/arcade-for-claude-code"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1330595&theme=light" alt="Arcade for Claude Code - Task boards Claude Code works through, card by card | Product Hunt" width="250" height="54" /></a>
+Arcade no [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Português** · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
