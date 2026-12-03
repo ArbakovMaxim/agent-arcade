@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — bacheche che Claude porta avanti scheda dopo scheda
 
-Arcade su [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)
+Arcade su [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Hanno scritto di Arcade (in ucraino): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · **Italiano** · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
@@ -380,6 +380,10 @@ Hai trovato un errore? Il modo più rapido è direttamente in Arcade: **Altro �
 Puoi anche aprire una [issue](https://github.com/ArbakovMaxim/agent-arcade/issues) — per errori e per idee. Indica il sistema operativo, l’ambiente di Claude Code (terminale, VS Code o Desktop) e il gioco.
 
 Le pull request sono benvenute. Inviandone una, accetti che il tuo contributo sia rilasciato sotto AGPL-3.0 e che l’autore possa offrire Arcade anche a condizioni diverse (per esempio con una licenza commerciale).
+
+## Autore
+
+Arcade è realizzato da Max Arbakov — [studio web Luar](https://www.luar.it.com/en): siti web, app mobili e sistemi CRM.
 
 ## Per sviluppatori
 

@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — Claude がカードを 1 枚ずつ進めるボード
 
-[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) の Arcade
+[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) の Arcade · Arcade を紹介した記事（ウクライナ語）：[dev.ua](https://dev.ua/news/nes-1793778510)、[DOU](https://dou.ua/forums/topic/63822/)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · **日本語** · [中文](README.zh.md) · [한국어](README.ko.md)
 
@@ -380,6 +380,10 @@ Arcade は無料です。待ち時間が楽しくなったら、プロジェク�
 [Issue](https://github.com/ArbakovMaxim/agent-arcade/issues) を開くこともできます — 不具合でもアイデアでも構いません。OS、Claude Code の環境（ターミナル、VS Code、Desktop のどれか）、ゲーム名を書いてください。
 
 プルリクエストも歓迎します。送信することで、あなたの貢献が AGPL-3.0 でライセンスされること、また作者が Arcade をほかの条件（たとえば商用ライセンス）でも提供できることに同意したものとみなされます。
+
+## 作者
+
+Arcade は Max Arbakov が開発しています — [Web スタジオ Luar](https://www.luar.it.com/en)：Web サイト、モバイルアプリ、CRM システム。
 
 ## 開発者向け
 

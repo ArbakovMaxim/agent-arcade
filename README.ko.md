@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — Claude가 카드를 하나씩 처리하는 보드
 
-[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)의 Arcade
+[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)의 Arcade · Arcade를 소개한 글(우크라이나어): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · **한국어**
 
@@ -380,6 +380,10 @@ Arcade는 무료입니다. 기다리는 시간이 더 즐거워졌다면 프로�
 [이슈](https://github.com/ArbakovMaxim/agent-arcade/issues)를 열어도 됩니다 — 오류든 아이디어든 좋습니다. OS, Claude Code 환경(터미널, VS Code, Desktop 중 무엇인지), 게임 이름을 적어 주세요.
 
 풀 리퀘스트도 환영합니다. 풀 리퀘스트를 보내면 기여한 내용이 AGPL-3.0으로 라이선스되고, 제작자가 Arcade를 다른 조건(예: 상업용 라이선스)으로도 제공할 수 있다는 데 동의하는 것으로 간주합니다.
+
+## 제작자
+
+Arcade는 Max Arbakov가 만듭니다 — [웹 스튜디오 Luar](https://www.luar.it.com/en): 웹사이트, 모바일 앱, CRM 시스템.
 
 ## 개발자용
 
