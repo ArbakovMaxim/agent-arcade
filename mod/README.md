@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — boards Claude works through, card by card
 
-Arcade on [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Written about Arcade (in Ukrainian): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/), [WebsCraft](https://webscraft.org/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye)
+Arcade on [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Written about Arcade: [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/) (in Ukrainian), [WebsCraft](https://webscraft.org/en/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye) (in English)
 
 **English** · [Русский](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.ru.md) · [Українська](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.uk.md) · [Español](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.es.md) · [Français](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.fr.md) · [Deutsch](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.de.md) · [Português](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.pt.md) · [Italiano](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.it.md) · [Polski](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.pl.md) · [Türkçe](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.tr.md) · [日本語](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.ja.md) · [中文](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.zh.md) · [한국어](https://github.com/ArbakovMaxim/agent-arcade/blob/main/README.ko.md)
 

@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — Claude가 카드를 하나씩 처리하는 보드
 
-[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)의 Arcade · Arcade를 소개한 글(우크라이나어): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/), [WebsCraft](https://webscraft.org/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye)
+[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)의 Arcade · Arcade를 소개한 글: [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/)(우크라이나어), [WebsCraft](https://webscraft.org/en/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye)(영어)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · **한국어**
 
