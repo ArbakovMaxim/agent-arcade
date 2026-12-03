@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — доски, которые Claude проходит карточка за карточкой
 
-Arcade на [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)
+Arcade на [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Про Arcade писали (на украинском): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/)
 
 [English](README.md) · **Русский** · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
@@ -380,6 +380,10 @@ Arcade бесплатный. Если с ним ждать агента весе
 Можно и открыть [issue](https://github.com/ArbakovMaxim/agent-arcade/issues) — с ошибкой или идеей. Напиши, пожалуйста, систему, где запускал Claude Code (терминал, VS Code или Desktop), и игру.
 
 Pull request'ы приветствуются. Отправляя его, ты соглашаешься, что твой вклад распространяется под AGPL-3.0 и что автор может предлагать Arcade и на других условиях (например, по коммерческой лицензии).
+
+## Автор
+
+Arcade делает Max Arbakov — [веб-студия Luar](https://www.luar.it.com/en): сайты, мобильные приложения и CRM-системы.
 
 ## Разработчикам
 

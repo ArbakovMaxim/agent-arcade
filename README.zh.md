@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — Claude 一张接一张处理卡片的看板
 
-[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) 上的 Arcade
+[Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) 上的 Arcade · 介绍 Arcade 的文章（乌克兰语）：[dev.ua](https://dev.ua/news/nes-1793778510)、[DOU](https://dou.ua/forums/topic/63822/)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · **中文** · [한국어](README.ko.md)
 
@@ -380,6 +380,10 @@ Arcade 是免费的。如果它让你的等待更有趣，你可以请项目喝�
 你也可以提交 [issue](https://github.com/ArbakovMaxim/agent-arcade/issues) — 错误和想法都可以。请注明你的操作系统、Claude Code 运行环境（终端、VS Code 或 Desktop）以及游戏名称。
 
 欢迎提交拉取请求。提交即表示你同意你的贡献以 AGPL-3.0 授权，并且作者也可以以其他条款（例如商业许可证）提供 Arcade。
+
+## 作者
+
+Arcade 由 Max Arbakov 开发 — [Web 开发工作室 Luar](https://www.luar.it.com/en)：网站、移动应用和 CRM 系统。
 
 ## 面向开发者
 

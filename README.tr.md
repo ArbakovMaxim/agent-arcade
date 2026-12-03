@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — Claude’un kart kart ilerlediği panolar
 
-Arcade [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)'ta
+Arcade [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code)'ta · Arcade hakkında yazanlar (Ukraynaca): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · **Türkçe** · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
@@ -380,6 +380,10 @@ Bir hata mı buldun? En hızlı yol doğrudan Arcade’den: **Diğer → 🐞 Ha
 Ayrıca bir [issue](https://github.com/ArbakovMaxim/agent-arcade/issues) açabilirsin — hatalar ve fikirler için. İşletim sistemini, Claude Code ortamını (terminal, VS Code ya da Desktop) ve oyunu belirt.
 
 Pull request’ler memnuniyetle karşılanır. Bir tane gönderdiğinde katkının AGPL-3.0 altında lisanslanmasını ve yazarın Arcade’i başka koşullarla da (örneğin ticari bir lisansla) sunabilmesini kabul etmiş olursun.
+
+## Yazar
+
+Arcade’i Max Arbakov geliştiriyor — [Luar web stüdyosu](https://www.luar.it.com/en): web siteleri, mobil uygulamalar ve CRM sistemleri.
 
 ## Geliştiriciler için
 
