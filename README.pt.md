@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — quadros que o Claude resolve cartão por cartão
 
-Arcade no [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Escreveram sobre o Arcade (em ucraniano): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/)
+Arcade no [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Escreveram sobre o Arcade (em ucraniano): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/), [WebsCraft](https://webscraft.org/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Português** · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
