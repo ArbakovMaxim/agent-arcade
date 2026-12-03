@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — des tableaux que Claude traite carte par carte
 
-Arcade sur [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Ils ont parlé d’Arcade (en ukrainien) : [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/), [WebsCraft](https://webscraft.org/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye)
+Arcade sur [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Ils ont parlé d’Arcade : [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/) (en ukrainien), [WebsCraft](https://webscraft.org/en/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye) (en anglais)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
