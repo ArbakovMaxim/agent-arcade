@@ -2,7 +2,7 @@
 
 # Arcade for Claude Code — Boards, die Claude Karte für Karte abarbeitet
 
-Arcade auf [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Über Arcade berichteten (auf Ukrainisch): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/)
+Arcade auf [Product Hunt](https://www.producthunt.com/posts/arcade-for-claude-code) · Über Arcade berichteten (auf Ukrainisch): [dev.ua](https://dev.ua/news/nes-1793778510), [DOU](https://dou.ua/forums/topic/63822/), [WebsCraft](https://webscraft.org/blog/arcade-dlya-claude-code-scho-robiti-poki-agent-pratsyuye)
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Português](README.pt.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [한국어](README.ko.md)
 
