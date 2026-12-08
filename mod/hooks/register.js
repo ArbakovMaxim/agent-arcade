@@ -2102,6 +2102,7 @@ export function nesView() {
 export function markPaneOpen() {
   S.asked = true
   S.askVisible = false
+  S.laterOpen = false // игру открыли — откладывать уже нечего
   S.paneOpen = true
   S.paneSeen = true
 }
@@ -15587,14 +15588,15 @@ export function register(on) {
         const now = await $.clock.now()
         const due = () => S.status === 'working' && S.askAfter > 0 && !S.asked && !S.paneOpen && now - S.turnStartedAt >= S.askAfter * 1000
         if (due()) {
-          // Строку отложили — здесь или в другой сессии этого компьютера: её нет, а показанная уходит. Отсрочка
-          // кончилась посреди хода — строка появляется
+          // Строку отложили — здесь или в другой сессии этого компьютера: её нет, а показанная уходит (и «Не спрашивать» —
+          // срок уже выбран). Отсрочка кончилась посреди хода — строка появляется. Пока открыта «Не спрашивать», вопрос
+          // её не сменяет: человек выбирает срок
           const later = await laterOn($, now)
-          if (later && S.askVisible) {
+          if (later && (S.askVisible || S.laterOpen)) {
             S.askVisible = false
+            S.laterOpen = false
             $.ui.invalidate('ui.render')
-          } else if (!later && !S.askVisible && due()) {
-            S.askStep = 'ask'
+          } else if (!later && !S.askVisible && !S.laterOpen && due()) {
             S.askVisible = true
             $.ui.invalidate('ui.render')
           }
@@ -15652,8 +15654,15 @@ export function register(on) {
   // Уведомление о фоновой задаче (конец субагента и т. п.) будит Claude новым ходом — это не просьба человека. Только
   // смотрим: что пришло, то и уходит дальше
   on('prompt.submit', async ($, e, next) => {
-    // Человек сам написал в этой сессии — он здесь: пока Claude Code впереди, уведомление о ней не всплывёт
-    if (e.origin?.kind === 'composer' || e.origin?.kind === 'sdk') await lookHere($)
+    // Человек сам написал в этой сессии — он здесь: пока Claude Code впереди, уведомление о ней не всплывёт.
+    // Строку «Не спрашивать», которую так и не выбрали, новый промпт убирает: следующий ход начнётся с вопроса
+    if (e.origin?.kind === 'composer' || e.origin?.kind === 'sdk') {
+      await lookHere($)
+      if (S.laterOpen) {
+        S.laterOpen = false
+        $.ui.invalidate('ui.render')
+      }
+    }
     if (e.origin?.kind !== 'task-notification' || e.turnId) return next(e)
     S.wake = true
     try {
@@ -15956,11 +15965,14 @@ export function register(on) {
       return below ? Box({ flexDirection: 'column', children: [ours, below] }) : ours
     }
     // Строку выключили в настройках — здесь или на другом компьютере — она уходит сразу, не дожидаясь хода
-    if (!S.askVisible || !S.askAfter || e.props.hasSurvey) return next(e)
+    if (!(S.askVisible || S.laterOpen) || !S.askAfter || e.props.hasSurvey) return next(e)
     const { Box, Text, Button } = $.ui.resolve(e)
     // После «Не сейчас» — на сколько отложить: на 5 или 10 минут, до перезапуска Claude (во всех сессиях этого
-    // компьютера) или только в этом ходе, как было раньше
-    if (S.askStep === 'later') {
+    // компьютера) или только в этом ходе, как было раньше. Строка держится, пока не выбрали: вызовы инструментов,
+    // «возможно, ждёт разрешения» и конец хода её не сворачивают. Пока Claude Code точно спрашивает человека (диалог
+    // разрешения, вопрос Claude), её не видно — цифры там у диалога; ответили — строка снова здесь
+    if (S.laterOpen) {
+      if (S.status === 'permission' && S.ask && !S.ask.maybe) return next(e)
       const choice = (key, label, hotkey, kind) =>
         Button({
           key,
@@ -15970,6 +15982,7 @@ export function register(on) {
           onPress: async () => {
             S.asked = true
             S.askVisible = false
+            S.laterOpen = false
             $.ui.invalidate('ui.render')
             if (kind) await laterSet($, kind).catch((err) => log(`отсрочка «сыграть?»: ${err?.message ?? err}`))
           },
@@ -16036,9 +16049,9 @@ export function register(on) {
           label: 'Не сейчас',
           hotkey: canWindow ? '3' : '2',
           plain: true,
-          // Второй шаг — на сколько отложить; не выбрали — строка уйдёт с концом хода
+          // Второй шаг — на сколько отложить; держится, пока не выберут срок, не напишут новый промпт или не откроют игру
           onPress: () => {
-            S.askStep = 'later'
+            S.laterOpen = true
             $.ui.invalidate('ui.render')
           },
         }),
