@@ -12,7 +12,7 @@ export const PANE = 'arcade'
 export const PLUGIN_NAME = 'arcade'
 // Версия мода — менять вместе с version в .claude-plugin/plugin.json: уходит в отчёт об ошибке. Файл по
 // $.plugin.root не читаем по той же причине
-export const ARCADE_VERSION = '0.65.4'
+export const ARCADE_VERSION = '0.65.5'
 export const INPUT = 'arcade-input' // ключ элемента Client, который ловит клавиши над экраном игры (hooks/input.js)
 export const ASK_AFTER_MS = 10_000 // через сколько работы агента показать вопрос «сыграть?», пока его не настроили; для быстрой проверки поставь 5_000
 // Строка «сыграть?» над полем ввода: через сколько секунд работы агента, на выбор в настройках; 0 — не показывать
@@ -93,7 +93,10 @@ S.sep = '/'
 S.osNotify = true // системные уведомления «агент закончил» и «ждёт разрешения», пока играешь в окне
 S.asked = false // в этом ходе на вопрос уже ответили
 S.askVisible = false
-S.askStep = 'ask' // 'later' — после «Не сейчас»: на сколько отложить строку (app/later в register.js)
+// После «Не сейчас» — строка «Не спрашивать: …» (на сколько отложить, app/later в register.js). Держится сама по себе, не
+// по askVisible: проверка разрешения у вызова, конец вызова и конец хода её не сворачивают. Уходит, когда выбрали срок,
+// человек написал новый промпт или открыл игру
+S.laterOpen = false
 S.paneOpen = false
 S.paneSeen = false // панель в этой сессии уже открывали: сама (followPane) она здесь больше не откроется
 S.netWaiting = [] // кто ждёт в сети: [{ id, title, count }] — из /api/lobbies сайта, раз в минуту
