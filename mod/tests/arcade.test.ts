@@ -342,6 +342,13 @@ const askLater = async ($: any, key: string) => {
   await band.press({ key })
   await band.unmount()
 }
+// Видна ли строка «Не спрашивать: …» (второй шаг после «Не сейчас»)
+const laterShown = async ($: any) => {
+  const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  const shown = Boolean(await band.find({ key: 'arcade-later-5' }))
+  await band.unmount()
+  return shown
+}
 
 test('«Не сейчас» — второй шаг: на сколько не спрашивать; «5 мин» — ни в этом ходе, ни в следующем, потом строка возвращается сама', HEAVY, async ($, on) => {
   const { clock, diskFile } = stubs(on, { env: LATER_ENV })
@@ -378,7 +385,7 @@ test('«Не сейчас» — второй шаг: на сколько не с
   expect(await askShown($)).toBe(true)
 })
 
-test('«Только сейчас» — как раньше: строки нет до конца хода, в следующем ходе она снова; «Не сейчас» без выбора — тоже', HEAVY, async ($, on) => {
+test('«Только сейчас» — как раньше: строки нет до конца хода, в следующем ходе она снова; «Не сейчас» без выбора — до нового промпта', HEAVY, async ($, on) => {
   const { clock, diskFile } = stubs(on, { env: LATER_ENV })
   await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
   await $.turn.start({ turnId: 't1' })
@@ -391,13 +398,17 @@ test('«Только сейчас» — как раньше: строки нет
   await $.turn.start({ turnId: 't2' })
   await clock.advance(11_000)
   expect(await askShown($)).toBe(true)
-  // «Не сейчас» нажали, а срок не выбрали — второй шаг висит до конца хода, следующий ход начинается с вопроса
+  // «Не сейчас» нажали, а срок не выбрали — второй шаг держится и после конца хода; новый промпт человека его убирает,
+  // следующий ход начинается с вопроса
   const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
   await band.press({ key: 'arcade-later' })
   expect(await band.find({ key: 'arcade-later-5' })).toBeDefined()
   await band.unmount()
   await $.turn.complete({ turnId: 't2', answer: '', reason: 'answer' })
   expect(await askShown($)).toBe(false)
+  expect(await laterShown($)).toBe(true)
+  await $.prompt.submit({ text: 'дальше', origin: { kind: 'composer' } })
+  expect(await laterShown($)).toBe(false)
   await $.turn.start({ turnId: 't3' })
   await clock.advance(11_000)
   const next = await $.ui.mount({ ...BAND, surface: 'terminal' })
@@ -405,6 +416,49 @@ test('«Только сейчас» — как раньше: строки нет
   expect(await next.find({ key: 'arcade-later-5' })).toBeUndefined()
   await next.unmount()
   expect(diskFile(LATER_FILE)).toBeUndefined()
+})
+
+// Раньше строку «Не спрашивать» сворачивал любой переход: вызов, о котором движок спросил бы человека, через паузу —
+// «возможно, ждёт разрешения», его конец (таймер ставил вместо неё вопрос), конец хода. Срок выбрать не успевали
+test('«Не спрашивать» держится, пока не выбрали: вызовы с «возможно, ждёт разрешения», их конец, конец хода, ход не от человека', HEAVY, async ($, on) => {
+  const { clock, diskFile } = stubs(on, { env: LATER_ENV, bashMs: 10_000, ask: (e: any) => e.tool === 'Bash' && !e.tool_use_id })
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.turn.start({ turnId: 't1' })
+  await clock.advance(11_000)
+  const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  await band.press({ key: 'arcade-later' })
+  await band.unmount()
+  expect(await laterShown($)).toBe(true)
+  // Вызовы один за другим: движок спросил бы человека — через паузу «возможно, ждёт разрешения», потом вызов кончился
+  for (const command of ['npm test', 'npm run lint', 'npm run build']) {
+    const call = $.tool.call({ tool: 'Bash', command })
+    await clock.advance(3_100)
+    expect(await laterShown($)).toBe(true)
+    await clock.advance(10_000)
+    await call
+    await clock.advance(2_000) // таймер раз в секунду вопрос вместо неё не ставит
+    expect(await laterShown($)).toBe(true)
+    expect(await askShown($)).toBe(false)
+  }
+  // Ход кончился — строка на месте
+  await $.turn.complete({ turnId: 't1', answer: '', reason: 'answer' })
+  expect(await laterShown($)).toBe(true)
+  // Следующий ход начал не человек (карточка очереди, уведомление) — та же строка, вопрос её не сменяет
+  await $.turn.start({ turnId: 't2' })
+  await clock.advance(11_000)
+  expect(await laterShown($)).toBe(true)
+  expect(await askShown($)).toBe(false)
+  // Выбрали «10 мин» — строка ушла, отсрочка в файле
+  const pick = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  await pick.press({ key: 'arcade-later-10' })
+  expect(await pick.find({ key: 'arcade-later-5' })).toBeUndefined()
+  await pick.unmount()
+  const { until } = JSON.parse(diskFile(LATER_FILE))
+  expect(until - clock.now()).toBeGreaterThan(599_000)
+  expect(until - clock.now()).toBeLessThanOrEqual(600_000)
+  await clock.advance(5_000)
+  expect(await laterShown($)).toBe(false)
+  expect(await askShown($)).toBe(false)
 })
 
 test('отложили в другой сессии этого компьютера — показанная строка уходит; в настройках «отложена до … — вернуть» возвращает её', HEAVY, async ($, on) => {
