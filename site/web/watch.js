@@ -54,7 +54,8 @@
       send({ event: 'listening' })
       for (const name of ['onError', 'onStateChange']) send({ event: 'command', func: 'addEventListener', args: [name] })
     })
-    const title = el('span', { className: 'title' })
+    // Название — тоже ссылка на видео на YouTube; не пришло — ссылки нет
+    const title = el('a', { className: 'title', target: '_blank', rel: 'noopener', hidden: true })
     const link = el('a', { target: '_blank', rel: 'noopener', textContent: T('Открыть на YouTube') })
     const note = el('div', { id: 'note', hidden: true })
     note.setAttribute('role', 'status')
@@ -81,6 +82,7 @@
     const id = ids[k]
     parts.frame.src = embed(id)
     parts.link.href = youtube(id)
+    parts.title.href = youtube(id)
     parts.note.hidden = true
     parts.items.forEach((item, n) => {
       item.classList.toggle('active', n === k)
@@ -103,6 +105,7 @@
     })
     const known = info.get(ids[current])
     parts.title.textContent = known ? known.title : ''
+    parts.title.hidden = !known?.title
     document.title = known ? `${known.title} · Arcade` : 'Arcade · YouTube'
   }
 
@@ -162,7 +165,15 @@
   // Под подборкой — условия Arcade, политика конфиденциальности и условия YouTube: ссылок на них требуют правила
   // YouTube API Services. Открываются в новой вкладке, чтобы не сбить видео
   const legal = (href, text) => el('a', { href, target: '_blank', rel: 'noopener', textContent: text })
+  // Над ними — логотип YouTube: страница показывает видео с YouTube, правила требуют знака и ссылки
+  const logo = el('a', { className: 'youtube', href: 'https://www.youtube.com/', target: '_blank', rel: 'noopener' }, [
+    el('picture', {}, [
+      el('source', { media: '(max-width: 600px)', srcset: 'youtube-icon.svg' }),
+      el('img', { src: 'youtube-logo.svg', alt: 'YouTube' }),
+    ]),
+  ])
   root.after(
+    logo,
     el('footer', { className: 'legal' }, [
       legal('terms', T('Условия использования')), ' · ', legal('privacy', T('Конфиденциальность')), ' · ',
       legal('https://www.youtube.com/t/terms', 'YouTube Terms of Service'),
