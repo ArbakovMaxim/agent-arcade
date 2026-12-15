@@ -6,7 +6,7 @@
 // подписки на события. Состояние и значки — в hooks/app/, чистые модули без $ (каталог, переводы, ленты и т. п.) — рядом, в hooks/.
 import { AGAIN_KEY, ALERT_GAP_MS, ALERT_GATHER_MS, ALERT_HOLD_S, ALERT_KEEP_MS, ALERTS_KEY, alertKey, alertText, alertWhat, isCheck, isMaybe, keepTold, restoreAgain, restoreAlerts, seenOf } from './alerts.js'
 import { accountUrl, HANDLE, normalHandle, parseAvatar, parseDone, parseFriends, parseHandle, parseInvite, parseMe, parsePoll, parsePulse, parsePushCode, parsePushSend, parsePushState, parseSettings, parseStart, parseWeb, restoreAccount, restoreStamps, suggestHandle, SYNC_KEYS, syncPlan } from './account.js'
-import { coverSvg, FLAGS, flagSvg, iconSvg, OFF_COLOR } from './app/icons.js'
+import { coverSvg, FLAGS, flagSvg, iconSvg, OFF_COLOR, youtubeMark } from './app/icons.js'
 import { ACTIONS, ARCADE_VERSION, ARROWS, ASK_AFTER_CHOICES, cal, CALENDAR_TOOL_NAME, CHAT_SHOWN, COLS, CUT_TOOL_MS, DEBUG, DEFAULT_COLOR, emptyBooks, emptyReads, FAV_LIMIT, feedCache, FIELD, finder, FLOOR_COLOR, GRAPHICS, GRAPHICS_LABEL, HIDEABLE, HOLD_TICKS_FIRST, HOLD_TICKS_REPEAT, IME_CHARS, INPUT, LAUNCH_TIMEOUT_MS, MAX_IMAGE_COLUMNS, MAX_SYMBOL_COLUMNS, nb, NO_CHATS, NO_DESKS, NO_FRIENDS, NO_MSG_MENU, NO_REPORTS, noOnline, NOTE_LINES, NOTES_TOOL_NAME, NOTIFY_AFTER_MS, NOTIFY_WINDOW_MS, PANE, PANE_COLUMNS, PANE_ROWS, PIXEL_DENIES, PLAYER_COLOR, PLUGIN_NAME, pr, pt, REMOTE_MAX_WIDTH, REMOTE_MAX_WIDTH_WIDE, restoreKeymap, ROM_CACHE_LIMIT, ROWS, rssCache, S, savedKeys, searchCache, SECTION_ICONS, SECTION_NOTES, SECTION_SWITCH, SECTIONS, SIGNAL_LABELS, SIGNAL_MODES, TICK_MS, UI_ROWS, unfolded, WIDE_COLUMNS } from './app/state.js'
 import { AVATAR_COUNT, avatarName, avatarSvg, letterColor, picSvg, validPic } from './avatars.js'
 import { addSeen, changeBase, changedPaths, lastOf, markChanges, replyLine, restoreSeen, SEEN_KEY, turnFiles } from './away.js'
@@ -9439,10 +9439,12 @@ export function soundsScreen($, e, kit) {
   ]
 }
 
-// Условия использования и политика конфиденциальности — страницы сайта в браузере по умолчанию; браузер не открылся
-// (или его не открыть, как в VS Code без системы) — адрес строкой под настройками
-export async function openLegal($, page) {
-  const url = `${SITE}/${page}`
+// Условия использования и политика конфиденциальности — страницы сайта
+export const openLegal = ($, page) => openPage($, `${SITE}/${page}`)
+
+// Страница — в браузере по умолчанию; браузер не открылся (или его не открыть, как в VS Code без системы) — адрес
+// строкой под экраном
+export async function openPage($, url) {
   const command = S.platform ? openUrlCommand(S.platform, url) : null
   let opened = false
   if (command) {
@@ -10758,6 +10760,29 @@ export function chatsScreen($, e, kit) {
 // ━━━━━━━━━━ screens/watch ━━━━━━━━━━
 // Arcade: экраны YouTube, Twitch и TikTok.
 
+// Официальный знак YouTube внизу экранов с видео: нажатие открывает youtube.com. В Desktop знак — сама кнопка. Движок,
+// который картинку в кнопке не принимает (2.1.302 и 2.1.316; 2.1.345 уже принимает), бросает ошибку — тогда, как в
+// VS Code и на телефоне, кнопка стоит рядом со знаком. В терминале картинок нет — одна кнопка. Логотип со словом
+// не помещается в панель уже 80 клеток — там значок
+const YT_HOME = 'https://www.youtube.com/'
+const YT_LOGO_COLUMNS = 80
+function youtubeBrand($, e, kit) {
+  const { Box, Button, Svg, desktop, gap, pictures } = kit
+  const key = 'arcade-yt-brand'
+  const onPress = () => openPage($, YT_HOME)
+  const link = () => Button({ key, label: 'youtube.com', onPress })
+  if (!pictures) return [gap, link()]
+  const mark = Svg({ ...youtubeMark((e.viewport?.columns ?? PANE_COLUMNS) >= YT_LOGO_COLUMNS), alt: 'YouTube' })
+  if (desktop) {
+    try {
+      return [gap, Box({ flexDirection: 'row', children: [Button({ key, label: 'YouTube', plain: true, onPress, children: [mark] })] })]
+    } catch {
+      // этот движок держит в кнопке только текст
+    }
+  }
+  return [gap, Box({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 'md', rowGap: 'sm', children: [mark, link()] })]
+}
+
 // Темы: три по работе агента и новинки. Названия, которые придумала модель, — уже на языке интерфейса (keep)
 export function youtubeScreen($, e, kit) {
   const { Box, Button, Text, back, desktop, dim, gap, hint, noticeLines, open, ownTopics, tiles } = kit
@@ -10789,6 +10814,7 @@ export function youtubeScreen($, e, kit) {
         ]),
     ...ownTopics('youtube', 'yt', focus, 'Напиши, что хочешь посмотреть, — Arcade найдёт свежие видео по теме.'),
     ...noticeLines,
+    ...youtubeBrand($, e, kit),
     ...hint,
   ]
 }
@@ -10867,6 +10893,7 @@ export function youtubeTopicScreen($, e, kit) {
     ...(topic && !S.yt.loading ? [gap, Button({ key: 'arcade-yt-more', label: 'Другая подборка', ...(S.yt.videos.length ? {} : { autoFocus: true }), onPress: () => loadVideos($, topicId, true) })] : []),
     ...(S.yt.videos.length && (builtin || S.platform) ? [gap, dim(`Видео открываются ${builtin ? 'во встроенном браузере Claude' : whereText()}.`)] : []),
     ...noticeLines,
+    ...youtubeBrand($, e, kit),
     ...hint,
   ]
 }

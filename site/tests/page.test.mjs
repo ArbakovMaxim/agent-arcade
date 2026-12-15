@@ -1330,6 +1330,25 @@ const segaBytes = new Uint8Array(fs.readFileSync(path.join(ROOT, 'content', 'gam
   assert.match(page.frame().src, /enablejsapi=1/)
   assert.match(page.frame().src, /hl=ru/)
   assert.equal(page.root.children[0].children[1].children[1].href, 'https://www.youtube.com/watch?v=bbbbbbbbbbb')
+  // Название под плеером — ссылка на то же видео на YouTube: этого требуют правила YouTube API Services
+  const title = () => page.root.children[0].children[1].children[0]
+  assert.deepEqual([title().tagName, title().href, title().target, title().hidden], ['a', 'https://www.youtube.com/watch?v=bbbbbbbbbbb', '_blank', false])
+  // Логотип YouTube — ссылкой, на узком экране — значок; оба — без правок, не ниже 100 точек
+  const logo = page.after.find((x) => x.className === 'youtube')
+  assert.deepEqual([logo.href, logo.target], ['https://www.youtube.com/', '_blank'])
+  const [narrow, wide] = logo.children[0].children
+  assert.equal(wide.alt, 'YouTube')
+  for (const [file, size] of [[wide.src, 'viewBox="0 0 93 20" width="465" height="100"'], [narrow.srcset, 'viewBox="0 0 29 20" width="145" height="100"']]) {
+    const svg = fs.readFileSync(path.join(DIST, file), 'utf8')
+    assert.ok(svg.includes(size) && svg.includes('fill="#FF0033"'), file)
+  }
+  // В плагине — те же контуры знака, что и на сайте
+  const plugin = fs.readFileSync(path.join(ROOT, '..', 'mod', 'hooks', 'app', 'icons.js'), 'utf8')
+  for (const [, outline] of fs.readFileSync(path.join(DIST, wide.src), 'utf8').matchAll(/ d="([^"]+)"/g)) assert.ok(plugin.includes(`'${outline}'`), 'контур логотипа в плагине')
+  // Размеры по правилам YouTube: плеер не меньше 200×200, миниатюра не меньше 120×70
+  const css = fs.readFileSync(path.join(DIST, 'watch.html'), 'utf8')
+  assert.match(css, /\.player \{[^}]*min-width: 200px; min-height: 200px;/)
+  assert.match(css, /\.item img \{[^}]*width: 128px; height: 72px;/)
   assert.ok(page.items()[1].classList.contains('active') && !page.items()[0].classList.contains('active'))
   assert.equal(page.replaced, '/watch#v=aaaaaaaaaaa,bbbbbbbbbbb&i=1', 'в адресе — только настоящая подборка')
   // Под подборкой — условия Arcade, конфиденциальность и условия YouTube, в новой вкладке
@@ -1356,6 +1375,7 @@ const segaBytes = new Uint8Array(fs.readFileSync(path.join(ROOT, 'content', 'gam
   // Другое видео из списка — подсказка уходит; кончилось — следующее
   page.items()[0].fire('click')
   assert.match(page.frame().src, /embed\/aaaaaaaaaaa\?/)
+  assert.equal(title().href, 'https://www.youtube.com/watch?v=aaaaaaaaaaa')
   assert.equal(page.note().hidden, true)
   page.send({ event: 'onStateChange', info: 0 })
   assert.match(page.frame().src, /embed\/bbbbbbbbbbb\?/)
@@ -1370,6 +1390,7 @@ const segaBytes = new Uint8Array(fs.readFileSync(path.join(ROOT, 'content', 'gam
   // Без oEmbed — только миниатюры; по-английски — и плеер по-английски
   const en = await watchPage({ hash: '#v=ddddddddddd', search: '?lang=en', oembed: false })
   assert.equal(en.items()[0].querySelector('.name').textContent, '')
+  assert.equal(en.root.children[0].children[1].children[0].hidden, true, 'без названия — без пустой ссылки')
   assert.equal(en.items()[0].children[0].src, 'https://i.ytimg.com/vi/ddddddddddd/mqdefault.jpg')
   assert.equal(en.root.children[0].children[1].children[1].textContent, 'Open on YouTube')
   assert.match(en.frame().src, /hl=en/)

@@ -13,6 +13,7 @@
   main { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
   h1 { margin: 0 0 4px; font-size: 24px; color: #fff; }
   h2 { margin: 28px 0 8px; font-size: 17px; color: #fff; }
+  h3 { margin: 18px 0 6px; font-size: 15px; color: #fff; }
   p, ul { margin: 0 0 10px; }
   ul { padding-left: 22px; }
   li { margin-bottom: 4px; }
@@ -20,13 +21,15 @@
   .updated { color: #9a9aa3; font-size: 13px; margin-bottom: 18px; }
   .summary { padding: 12px 16px; background: #17171b; border: 1px solid #26262c; border-radius: 8px; }
   .summary ul { margin: 0; }
+  .use { margin-top: 24px; padding: 2px 20px 10px; background: #12151d; border: 1px solid #33415f; border-radius: 8px; }
+  .use h2 { margin-top: 16px; font-size: 19px; }
   nav { margin-top: 32px; color: #9a9aa3; font-size: 13px; }
 </style>
 </head>
 <body>
 <main>
 <h1>Privacy Policy</h1>
-<div class="updated">Last updated: November 19, 2026</div>
+<div class="updated">Last updated: December 15, 2026</div>
 
 <p>Arcade is a free, open-source plugin for Claude Code together with this website (agent-arcade.fefaodessa.workers.dev),
 which serves the game player, multiplayer rooms, optional accounts, chats and content search. The source code is public at
@@ -41,11 +44,84 @@ use a feature described below.</p>
 <ul>
   <li>No ads, no analytics and no tracking cookies. Arcade does not sell or rent your data, and does not share it except as
     described here.</li>
-  <li>Your IP address is not stored. For rate limits, the website keeps at most a salted daily tag of it.</li>
+  <li>The website's storage does not keep your IP address: for rate limits it holds at most a salted daily tag of it.
+      Cloudflare's request logs include the address and are deleted within 7 days.</li>
   <li>An account is optional. It uses GitHub sign-in, and you can delete it at any time.</li>
   <li>Data from YouTube is cached for at most about 30 hours.</li>
 </ul>
 </div>
+
+<section class="use" id="use">
+<h2>How we use, process and share your information</h2>
+<p>This is the short answer to what happens to your information in Arcade. "We" means the maintainer of the project, who
+runs it alone. The sections below give the details for each feature.</p>
+
+<h3>What we use, and why</h3>
+<ul>
+  <li><b>Search topics</b> you type in the Watch and Read sections: to find videos, articles and podcasts for you.</li>
+  <li><b>Account data</b> (your public GitHub ID, login and avatar address, your @handle and synced settings): to sign
+    you in, keep your settings the same on your computers and let friends find you.</li>
+  <li><b>Messages, shared boards, game moves and online status:</b> to show them to the people you chat, work and play
+    with.</li>
+  <li><b>Phone subscriptions:</b> to send the notifications you turned on.</li>
+  <li><b>Bug reports:</b> to fix the problem you describe.</li>
+  <li><b>IP addresses and request logs:</b> to limit how often each network address can ask, and to find and fix
+    failures.</li>
+</ul>
+<p>We use your information only for these purposes. We don't use it for advertising or analytics, we don't build profiles of
+you, and we don't train models on it.</p>
+
+<h3>How we process YouTube API data</h3>
+<ul>
+  <li><b>What we send to YouTube:</b> only the search query made from your own topic. No name, account, IP address or
+    other information about you goes with it.</li>
+  <li><b>What we get back:</b> public information about videos: the video ID, title, channel name, publication date, view
+    count, duration and the start of the description. We use it only to show you a list of videos.</li>
+  <li><b>How long we keep it:</b> 24 hours in a cache on our website. The cache is cleaned every 6 hours, so the data is
+    deleted within about 30 hours. The cache is on Cloudflare's servers, where our website runs. It is filed under the
+    query, not under the person who asked.</li>
+  <li><b>On your computer:</b> the plugin keeps the list of videos only in memory while it runs and does not save it.</li>
+  <li><b>Who else gets it:</b> Anthropic, through your own Claude Code session, where Claude picks which videos to show.
+    We don't sell this data or pass it to anyone else.</li>
+</ul>
+
+<h3>Who can see your information inside Arcade</h3>
+<ul>
+  <li><b>The maintainer.</b> Only one person has access to the website's storage, logs and bug reports. There are no
+    employees, contractors or partner companies with access.</li>
+  <li><b>Automatic processing.</b> The website's own code searches, caches, deletes old data and applies limits. It runs on
+    Cloudflare's servers.</li>
+  <li><b>People you choose.</b> Friends, chat members, members of your shared boards and the other players in your game see
+    your @handle, the Arcade avatar you picked and what you send or share there. Friends also see when you are online, unless you hide
+    it.</li>
+</ul>
+
+<h3>Who we share information with outside Arcade</h3>
+<p>We don't sell or rent your information. These companies and services receive only what is listed here, because a
+feature can't work without it. Each one handles it under its own privacy policy.</p>
+<ul>
+  <li><b>Google and YouTube.</b> From our website: the search query, through YouTube API Services. From your computer,
+    directly: your IP address and browser details when you play a video or see video pictures and titles on the
+    <a href="watch">/watch</a> page, and your IP address when the plugin reads the public video feeds of channels.</li>
+  <li><b>Cloudflare.</b> Hosts the website, so everything stored on the website is on its servers. It also keeps request
+    logs, with IP addresses, for up to 7 days.</li>
+  <li><b>GitHub.</b> Learns that you sign in to Arcade, if you create an account.</li>
+  <li><b>Push services of Google, Apple, Mozilla or Microsoft</b> (the one your phone's browser uses). Receive the
+    subscription address, the time and an encrypted message they can't read, if you turn on phone notifications.</li>
+  <li><b>Twitch.</b> Receives the names of the channels you follow in Arcade. If you watch a stream, your browser connects to
+    Twitch directly.</li>
+  <li><b>Hacker News search (Algolia), Medium and Apple's iTunes Search.</b> Receive your own topic text when you look for
+    articles and podcasts.</li>
+  <li><b>Project Gutenberg, Wikisource and LibriVox (Internet Archive).</b> Receive requests for the books you search for
+    and open.</li>
+  <li><b>Sites of articles and podcasts.</b> Your computer connects to them directly when the plugin reads their public
+    feeds and when you open an article or play an episode.</li>
+  <li><b>Anthropic.</b> Your topic (or, for suggested topics, a part of your current conversation) and the list of videos or
+        articles to choose from, as part of your own Claude Code session. This goes from your computer, not through our website.</li>
+</ul>
+<p>Games and some links open other sites, such as a game's home
+page or TikTok's own site. Those sites are not covered by this policy.</p>
+</section>
 
 <h2>YouTube API Services</h2>
 <p>Arcade uses YouTube API Services to find videos. Data from YouTube is also handled by Google, under the
@@ -169,18 +245,6 @@ time, the address requested (which may contain a search topic), the response sta
 country. Sign-in keys in request headers are masked. Records are kept for up to 7 days, and only the maintainer can see
 them.</p>
 
-<h2>Service providers and other sites</h2>
-<p>Arcade relies on these services. Each one handles data under its own privacy policy.</p>
-<ul>
-  <li><b>Cloudflare:</b> hosting and logs.</li>
-  <li><b>GitHub:</b> sign-in.</li>
-  <li><b>Google and YouTube:</b> video search and the player.</li>
-  <li><b>Google, Apple, Mozilla and Microsoft push services:</b> delivering phone notifications, if you turn them on.</li>
-  <li><b>Twitch</b> and the content sources named above.</li>
-</ul>
-<p>Games and some links open other sites, such as a game's home page or TikTok's own site. Those sites are not covered by
-this policy.</p>
-
 <h2>Your browser and your computer</h2>
 <p>Arcade sets no cookies. The website's pages keep your interface language in your browser's local storage. The game
 player also keeps your game progress, scores and the game files you open yourself ("My games") in the browser. This
@@ -199,8 +263,8 @@ data under Google's policy, as described above.</p>
     Arcade's settings, Notifications, then Phone notifications. The website deletes the phone's subscription right away.
     Deleting your account deletes them too.</li>
   <li><b>Anything else.</b> For other deletion requests, such as an unsigned bug report or a cached search, or for any
-    question about your data, use 🐞 Report a bug in Arcade's menu. Only the maintainer reads these reports. You can also
-    open an issue at <a href="https://github.com/ArbakovMaxim/agent-arcade/issues">github.com/ArbakovMaxim/agent-arcade/issues</a>,
+    question about your data, write to <a href="mailto:arcade.agent.claude@gmail.com">arcade.agent.claude@gmail.com</a> or
+    use 🐞 Report a bug in Arcade's menu. Only the maintainer reads these messages. You can also open an issue at <a href="https://github.com/ArbakovMaxim/agent-arcade/issues">github.com/ArbakovMaxim/agent-arcade/issues</a>,
     but issues are public. Requests are handled within 7 days.</li>
 </ul>
 
@@ -212,7 +276,8 @@ data under Google's policy, as described above.</p>
 release notes.</p>
 
 <h2>Contact</h2>
-<p>Use 🐞 Report a bug in Arcade's menu (private), or open an issue on
+<p>Email <a href="mailto:arcade.agent.claude@gmail.com">arcade.agent.claude@gmail.com</a> with any question about this policy or your data. You can
+also use 🐞 Report a bug in Arcade's menu (private), or open an issue on
 <a href="https://github.com/ArbakovMaxim/agent-arcade/issues">GitHub</a> (public).</p>
 
 <nav><a href="terms">Terms of Use</a> · <a href="https://github.com/ArbakovMaxim/agent-arcade">Source code</a></nav>

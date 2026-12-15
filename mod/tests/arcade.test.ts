@@ -3061,6 +3061,8 @@ test('YouTube: темы по работе агента и новинки, под
   expect(launches.length).toBe(1)
   expect(launches[0].env.ARCADE_URL).toBe(`${SITE}/watch#v=ccccccccc02,aaaaaaaaa03,bbbbbbbbb01,ccccccccc01&i=1`)
   expect(await ui.find({ type: 'Text', text: 'Видео открыто в Google Chrome.' })).toBeDefined()
+  // Картинок в терминале нет — вместо логотипа ссылка на YouTube кнопкой
+  expect(await ui.find({ key: 'arcade-yt-brand' })).toMatchObject({ props: { label: 'youtube.com' } })
   // Другая подборка — без уже показанных; модель выбрала одно — второе добираем свежим английским с другого канала
   await ui.press({ key: 'arcade-yt-more' })
   expect(prompts.length).toBe(3)
@@ -3125,6 +3127,49 @@ test('YouTube в Desktop на английском: четыре английс�
   expect(launches.length).toBe(0)
   expect(await ui.find({ type: 'Text', text: "The video is open in Claude's built-in browser." })).toBeDefined()
   await ui.unmount()
+})
+
+// Правила знака YouTube: на экранах с найденным через YouTube API — официальный логотип, не ниже 100 точек и ссылкой;
+// своих красных подобий его значка нет
+test('YouTube: официальный логотип на экранах тем и видео, на узкой панели — значок, нажатие открывает youtube.com', async ($, on) => {
+  const web: Record<string, string> = {}
+  const { clock, launches } = stubs(on, { env: WINDOWS, files: { 'channels.json': YT_CHANNELS }, web, browser: 'ok' })
+  ytModel(on, { topics: null, picks: JSON.stringify({ picks: ['aaaaaaaaa02', 'bbbbbbbbb01'] }) })
+  await start($)
+  await clock.advance(200)
+  Object.assign(web, ytFeeds(clock.now()))
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  // Плитка «YouTube» — со своей картинкой: ни красного YouTube, ни прежнего скруглённого прямоугольника с треугольником
+  const tile = JSON.stringify(await ui.find({ key: 'card-arcade-menu-youtube' }))
+  expect(tile).toContain('"alt":"YouTube"')
+  expect(tile).not.toMatch(/ff0033|M20 18v12/i)
+  const mark = async (view: any) => (await view.findAll({ type: 'Svg' })).map((x: any) => x.props).filter((p: any) => /ff0033/i.test(p.source))
+  await ui.press({ key: 'arcade-menu-youtube' })
+  for (const screen of ['темы', 'видео']) {
+    const marks = await mark(ui)
+    expect([screen, marks.length]).toEqual([screen, 1])
+    expect(marks[0]).toMatchObject({ alt: 'YouTube', width: 551, height: 186 })
+    // 100 точек высоты (20 единиц × 5), поле 43 вокруг, одноцветный фон, белое слово
+    expect(marks[0].source).toContain('viewBox="0 0 551 186"')
+    expect(marks[0].source).toContain('<rect width="551" height="186" rx="12" fill="#212121"/><g transform="translate(43 43) scale(5)">')
+    expect(marks[0].source.match(/fill="#FFFFFF"/g).length).toBe(2)
+    if (screen === 'темы') await ui.press({ key: 'arcade-yt-topic-0' })
+  }
+  expect(await ui.find({ key: 'card-yt-video-0' })).toBeDefined()
+  await ui.press({ key: 'arcade-yt-brand' })
+  expect(launches.length).toBe(1)
+  expect(launches[0].env.ARCADE_URL).toBe('https://www.youtube.com/')
+  expect(await ui.find({ type: 'Text', text: 'Страница открыта в браузере.' })).toBeDefined()
+  await ui.unmount()
+  // Узкая панель: логотип со словом в 100 точек не поместился бы — значок той же высоты
+  const narrow = await $.ui.mount({ ...PANE, surface: 'desktop', viewport: { columns: 60, rows: 40 } })
+  expect((await mark(narrow)).map((p: any) => [p.width, p.height])).toEqual([[231, 186]])
+  await narrow.unmount()
+  // VS Code и телефон картинку в кнопке не рисуют: знак и рядом кнопка со словами
+  const code = await $.ui.mount({ ...PANE, surface: 'vscode' })
+  expect((await mark(code)).length).toBe(1)
+  expect(await code.find({ key: 'arcade-yt-brand' })).toMatchObject({ props: { label: 'youtube.com' } })
+  await code.unmount()
 })
 
 test('youtube.js: список каналов, лента, темы, подборка и адрес страницы просмотра', () => {
