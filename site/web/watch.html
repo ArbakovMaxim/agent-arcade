@@ -32,11 +32,11 @@
   .item .name { color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .item .channel { color: #9a9aa3; font-size: 12px; }
   .empty { max-width: 560px; margin: 40px auto; padding: 18px; color: #9a9aa3; background: #17171b; border: 1px dashed #2c2c32; border-radius: 8px; }
-  /* Официальный логотип YouTube, ссылкой: высота 100 точек — наименьшая по правилам, вокруг — поле шириной с треугольник
-     значка (43 точки). Не влез логотип — значок */
-  .youtube { display: block; width: fit-content; margin: 0 auto; padding: 43px; }
-  .youtube:focus-visible { outline: 2px solid #5b78b8; outline-offset: -8px; border-radius: 8px; }
-  .youtube img { display: block; height: 100px; }
+  /* Официальный логотип YouTube, ссылкой: по правилам не ниже 20 точек (минимум для YouTube Data API), вокруг — поле не
+     меньше треугольника значка (при высоте 40 он 15×17). Логотип не должен быть самым заметным на странице */
+  .youtube { display: block; width: fit-content; margin: 0 auto; padding: 18px; }
+  .youtube:focus-visible { outline: 2px solid #5b78b8; outline-offset: -4px; border-radius: 8px; }
+  .youtube img { display: block; height: 40px; }
   /* Условия и конфиденциальность — мелкой серой строкой в самом низу, чтобы не мешали */
   .legal { max-width: 1280px; margin: 0 auto; padding: 4px 16px 16px; box-sizing: border-box; color: #6f6f78; font-size: 12px; }
   .legal a { color: #8a8a94; text-decoration: none; }
