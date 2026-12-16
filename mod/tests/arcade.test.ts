@@ -3129,9 +3129,9 @@ test('YouTube в Desktop на английском: четыре английс�
   await ui.unmount()
 })
 
-// Правила знака YouTube: на экранах с найденным через YouTube API — официальный логотип, не ниже 100 точек и ссылкой;
+// Правила знака YouTube: на экранах с найденным через YouTube API — официальный логотип ссылкой: не ниже 20 точек (минимум для YouTube Data API), но меньше карточек;
 // своих красных подобий его значка нет
-test('YouTube: официальный логотип на экранах тем и видео, на узкой панели — значок, нажатие открывает youtube.com', async ($, on) => {
+test('YouTube: официальный логотип на экранах тем и видео, на узкой панели — он же, нажатие открывает youtube.com', async ($, on) => {
   const web: Record<string, string> = {}
   const { clock, launches } = stubs(on, { env: WINDOWS, files: { 'channels.json': YT_CHANNELS }, web, browser: 'ok' })
   ytModel(on, { topics: null, picks: JSON.stringify({ picks: ['aaaaaaaaa02', 'bbbbbbbbb01'] }) })
@@ -3148,10 +3148,10 @@ test('YouTube: официальный логотип на экранах тем 
   for (const screen of ['темы', 'видео']) {
     const marks = await mark(ui)
     expect([screen, marks.length]).toEqual([screen, 1])
-    expect(marks[0]).toMatchObject({ alt: 'YouTube', width: 551, height: 186 })
-    // 100 точек высоты (20 единиц × 5), поле 43 вокруг, одноцветный фон, белое слово
-    expect(marks[0].source).toContain('viewBox="0 0 551 186"')
-    expect(marks[0].source).toContain('<rect width="551" height="186" rx="12" fill="#212121"/><g transform="translate(43 43) scale(5)">')
+    expect(marks[0]).toMatchObject({ alt: 'YouTube', width: 156, height: 54 })
+    // 28 точек высоты (20 единиц × 1,4), поле 13 вокруг, одноцветный фон, белое слово
+    expect(marks[0].source).toContain('viewBox="0 0 156 54"')
+    expect(marks[0].source).toContain('<rect width="156" height="54" rx="8" fill="#212121"/><g transform="translate(13 13) scale(1.4)">')
     expect(marks[0].source.match(/fill="#FFFFFF"/g).length).toBe(2)
     if (screen === 'темы') await ui.press({ key: 'arcade-yt-topic-0' })
   }
@@ -3161,9 +3161,9 @@ test('YouTube: официальный логотип на экранах тем 
   expect(launches[0].env.ARCADE_URL).toBe('https://www.youtube.com/')
   expect(await ui.find({ type: 'Text', text: 'Страница открыта в браузере.' })).toBeDefined()
   await ui.unmount()
-  // Узкая панель: логотип со словом в 100 точек не поместился бы — значок той же высоты
+  // Узкая панель: тот же логотип со словом — значок без слова правила разрешают только для подборок из разных источников
   const narrow = await $.ui.mount({ ...PANE, surface: 'desktop', viewport: { columns: 60, rows: 40 } })
-  expect((await mark(narrow)).map((p: any) => [p.width, p.height])).toEqual([[231, 186]])
+  expect((await mark(narrow)).map((p: any) => [p.width, p.height])).toEqual([[156, 54]])
   await narrow.unmount()
   // VS Code и телефон картинку в кнопке не рисуют: знак и рядом кнопка со словами
   const code = await $.ui.mount({ ...PANE, surface: 'vscode' })

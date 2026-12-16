@@ -10762,17 +10762,15 @@ export function chatsScreen($, e, kit) {
 
 // Официальный знак YouTube внизу экранов с видео: нажатие открывает youtube.com. В Desktop знак — сама кнопка. Движок,
 // который картинку в кнопке не принимает (2.1.302 и 2.1.316; 2.1.345 уже принимает), бросает ошибку — тогда, как в
-// VS Code и на телефоне, кнопка стоит рядом со знаком. В терминале картинок нет — одна кнопка. Логотип со словом
-// не помещается в панель уже 80 клеток — там значок
+// VS Code и на телефоне, кнопка стоит рядом со знаком. В терминале картинок нет — одна кнопка
 const YT_HOME = 'https://www.youtube.com/'
-const YT_LOGO_COLUMNS = 80
-function youtubeBrand($, e, kit) {
+function youtubeBrand($, kit) {
   const { Box, Button, Svg, desktop, gap, pictures } = kit
   const key = 'arcade-yt-brand'
   const onPress = () => openPage($, YT_HOME)
   const link = () => Button({ key, label: 'youtube.com', onPress })
   if (!pictures) return [gap, link()]
-  const mark = Svg({ ...youtubeMark((e.viewport?.columns ?? PANE_COLUMNS) >= YT_LOGO_COLUMNS), alt: 'YouTube' })
+  const mark = Svg({ ...youtubeMark(), alt: 'YouTube' })
   if (desktop) {
     try {
       return [gap, Box({ flexDirection: 'row', children: [Button({ key, label: 'YouTube', plain: true, onPress, children: [mark] })] })]
@@ -10814,7 +10812,7 @@ export function youtubeScreen($, e, kit) {
         ]),
     ...ownTopics('youtube', 'yt', focus, 'Напиши, что хочешь посмотреть, — Arcade найдёт свежие видео по теме.'),
     ...noticeLines,
-    ...youtubeBrand($, e, kit),
+    ...youtubeBrand($, kit),
     ...hint,
   ]
 }
@@ -10893,7 +10891,7 @@ export function youtubeTopicScreen($, e, kit) {
     ...(topic && !S.yt.loading ? [gap, Button({ key: 'arcade-yt-more', label: 'Другая подборка', ...(S.yt.videos.length ? {} : { autoFocus: true }), onPress: () => loadVideos($, topicId, true) })] : []),
     ...(S.yt.videos.length && (builtin || S.platform) ? [gap, dim(`Видео открываются ${builtin ? 'во встроенном браузере Claude' : whereText()}.`)] : []),
     ...noticeLines,
-    ...youtubeBrand($, e, kit),
+    ...youtubeBrand($, kit),
     ...hint,
   ]
 }

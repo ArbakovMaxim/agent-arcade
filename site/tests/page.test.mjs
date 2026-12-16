@@ -1333,22 +1333,22 @@ const segaBytes = new Uint8Array(fs.readFileSync(path.join(ROOT, 'content', 'gam
   // Название под плеером — ссылка на то же видео на YouTube: этого требуют правила YouTube API Services
   const title = () => page.root.children[0].children[1].children[0]
   assert.deepEqual([title().tagName, title().href, title().target, title().hidden], ['a', 'https://www.youtube.com/watch?v=bbbbbbbbbbb', '_blank', false])
-  // Логотип YouTube — ссылкой, на узком экране — значок; оба — без правок, не ниже 100 точек
+  // Логотип YouTube — ссылкой, на любом экране один и тот же: без правок, не ниже 20 точек, поле не меньше треугольника
   const logo = page.after.find((x) => x.className === 'youtube')
   assert.deepEqual([logo.href, logo.target], ['https://www.youtube.com/', '_blank'])
-  const [narrow, wide] = logo.children[0].children
-  assert.equal(wide.alt, 'YouTube')
-  for (const [file, size] of [[wide.src, 'viewBox="0 0 93 20" width="465" height="100"'], [narrow.srcset, 'viewBox="0 0 29 20" width="145" height="100"']]) {
-    const svg = fs.readFileSync(path.join(DIST, file), 'utf8')
-    assert.ok(svg.includes(size) && svg.includes('fill="#FF0033"'), file)
-  }
+  const [mark] = logo.children
+  assert.deepEqual([mark.tagName, mark.alt, logo.children.length], ['img', 'YouTube', 1])
+  const svg = fs.readFileSync(path.join(DIST, mark.src), 'utf8')
+  assert.ok(svg.includes('viewBox="0 0 93 20"') && svg.includes('fill="#FF0033"'), mark.src)
   // В плагине — те же контуры знака, что и на сайте
   const plugin = fs.readFileSync(path.join(ROOT, '..', 'mod', 'hooks', 'app', 'icons.js'), 'utf8')
-  for (const [, outline] of fs.readFileSync(path.join(DIST, wide.src), 'utf8').matchAll(/ d="([^"]+)"/g)) assert.ok(plugin.includes(`'${outline}'`), 'контур логотипа в плагине')
+  for (const [, outline] of svg.matchAll(/ d="([^"]+)"/g)) assert.ok(plugin.includes(`'${outline}'`), 'контур логотипа в плагине')
   // Размеры по правилам YouTube: плеер не меньше 200×200, миниатюра не меньше 120×70
   const css = fs.readFileSync(path.join(DIST, 'watch.html'), 'utf8')
   assert.match(css, /\.player \{[^}]*min-width: 200px; min-height: 200px;/)
   assert.match(css, /\.item img \{[^}]*width: 128px; height: 72px;/)
+  assert.match(css, /\.youtube \{[^}]*padding: 18px;/)
+  assert.match(css, /\.youtube img \{[^}]*height: 40px;/)
   assert.ok(page.items()[1].classList.contains('active') && !page.items()[0].classList.contains('active'))
   assert.equal(page.replaced, '/watch#v=aaaaaaaaaaa,bbbbbbbbbbb&i=1', 'в адресе — только настоящая подборка')
   // Под подборкой — условия Arcade, конфиденциальность и условия YouTube, в новой вкладке

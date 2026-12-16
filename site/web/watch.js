@@ -167,10 +167,7 @@
   const legal = (href, text) => el('a', { href, target: '_blank', rel: 'noopener', textContent: text })
   // Над ними — логотип YouTube: страница показывает видео с YouTube, правила требуют знака и ссылки
   const logo = el('a', { className: 'youtube', href: 'https://www.youtube.com/', target: '_blank', rel: 'noopener' }, [
-    el('picture', {}, [
-      el('source', { media: '(max-width: 600px)', srcset: 'youtube-icon.svg' }),
-      el('img', { src: 'youtube-logo.svg', alt: 'YouTube' }),
-    ]),
+    el('img', { src: 'youtube-logo.svg', alt: 'YouTube' }),
   ])
   root.after(
     logo,
